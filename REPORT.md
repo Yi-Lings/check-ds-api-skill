@@ -19,4 +19,14 @@
 
 ## 维护
 
-以独立版的 REPORT.md 为源，改动后把同一文件复制到助手版，在两个本地仓库的父目录运行 `git diff --no-index deepseek-api-usage-checker/REPORT.md check-ds-api-skill/REPORT.md`，预期无差异。逐项对照两份 references/gen_report.py 和独立版 check_ds.sh 内嵌实现。只使用虚构值，不提交原始响应或真实账单。
+将两个可信的本地仓库按原名并排放置。从共同父目录执行，使用已有 openpyxl 的 Python 3.9+ 环境。只改独立版的 REPORT.md 和 references/gen_report.py。不要在未审阅的仓库上执行此工具。
+
+```sh
+python deepseek-api-usage-checker/tools/sync_reports.py
+python deepseek-api-usage-checker/tools/sync_reports.py --write
+python deepseek-api-usage-checker/tools/sync_reports.py
+```
+
+[维护脚本](https://github.com/Yi-Lings/deepseek-api-usage-checker/blob/master/tools/sync_reports.py) 默认只检查。它在临时目录构造虚构响应，分别运行两个 Python 生成器和从 check_ds.sh 提取的 Python 段，比较四张表的单元格值与样例。不会启动浏览器或执行 Shell。语法树比较忽略注释、格式和模块文档字符串。
+
+只有确认需要覆盖派生内容时才用第二条命令。它同步助手版规范、生成器与独立版内嵌 Python 段，不更新启动命令。执行后在两个仓库分别审阅 git diff。若模板需 Shell 展开或转义，请手动检查，工具会拒绝部分不安全字符。
