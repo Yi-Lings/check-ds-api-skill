@@ -8,6 +8,10 @@
 
 ---
 
+想直接运行脚本？使用 [独立版](https://github.com/Yi-Lings/deepseek-api-usage-checker)。两种入口遵循相同的[四表约定与模拟算例](REPORT.md)。[工具与 Skill 导航](https://github.com/Yi-Lings/Yi-Lings)
+
+首次请在打开的浏览器中自行登录，不要把密码或会话信息粘贴给助手。安装时请保留 `references/gen_report.py`。完成后在运行目录的 `reports/` 下检查生成的 Excel 文件。
+
 ## 安装
 
 将本 skill 添加到你的 Claude/Codex/Openclaw 项目中：
@@ -50,7 +54,7 @@ git clone https://github.com/Yi-Lings/check-ds-api-skill.git .claude/skills/chec
 查 API 消耗
 ```
 
-AI 助手会按 `SKILL.md` 的步骤自动执行完整流程。
+AI 助手会按 `SKILL.md` 的步骤执行采集和报表生成，登录过期时需要你重新确认身份。
 
 ---
 
